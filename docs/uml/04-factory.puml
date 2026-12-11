@@ -1,0 +1,41 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam monochrome true
+skinparam classFontSize 13
+skinparam linetype ortho
+skinparam classBackgroundColor white
+skinparam classBorderColor black
+title Factory Method: room creation
+package "hotelhub.factory" {
+abstract class "RoomCreator" as n0 <<abstract Factory Method>> {
+  + createRoom(number, status): Room
+}
+class "SingleRoomCreator" as n1 <<Concrete creator>> {
+  + createRoom(number, status): Room
+}
+class "DoubleRoomCreator" as n2 <<Concrete creator>> {
+  + createRoom(number, status): Room
+}
+class "SuiteRoomCreator" as n3 <<Concrete creator>> {
+  + createRoom(number, status): Room
+}
+class "RoomLoader" as n4 <<Client>> {
+  - creators: Map<String, RoomCreator>
+  + RoomLoader(creators)
+  + load(path): List<Room>
+}
+}
+abstract class "Room" as n5 <<external>>
+class "SingleRoom" as n6 <<external>>
+class "DoubleRoom" as n7 <<external>>
+class "SuiteRoom" as n8 <<external>>
+n1 --|> n0
+n2 --|> n0
+n3 --|> n0
+n4 "1" o-- "1..*" n0 : registry
+n0 ..> n5 : factory result
+n1 ..> n6 : creates
+n2 ..> n7 : creates
+n3 ..> n8 : creates
+@enduml

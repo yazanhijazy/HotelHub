@@ -1,0 +1,58 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam monochrome true
+skinparam classFontSize 13
+skinparam linetype ortho
+skinparam classBackgroundColor white
+skinparam classBorderColor black
+title Adapter: third-party payment providers
+package "hotelhub.payment" {
+interface "PaymentGateway" as n0 <<interface Target>> {
+  + charge(amount, reference): String
+  + refund(transactionId, amount)
+}
+class "PayFastAdapter" as n1 <<Adapter>> {
+  - client: PayFastClient
+  - key: String
+  + charge(amount, reference): String
+  + refund(transactionId, amount)
+}
+class "GlobalPayAdapter" as n2 <<Adapter>> {
+  - client: GlobalPayGateway
+  - token: String
+  + charge(amount, reference): String
+  + refund(transactionId, amount)
+}
+class "PaymentService" as n3 <<Client>> {
+  - gateway: PaymentGateway
+  + setGateway(gateway)
+  + pay(total, reference): PaymentReceipt
+}
+class "PaymentReceipt" as n4  {
+  - gateway: PaymentGateway
+  - transactionId: String
+  + refund(amount)
+}
+class "PayFastClient" as n5 <<SDK com.thirdparty>> {
+  + makeTxn(key, cents, currency): int
+  + reverseTxn(key, cents): int
+}
+class "GlobalPayGateway" as n6 <<SDK com.thirdparty>> {
+  - LIMIT: BigDecimal
+  + charge(token, amount, currency, ref): String
+  + refund(token, txn, amount)
+}
+class "GlobalPayGateway.GlobalPayException" as n7 <<SDK exception>> {
+  + GlobalPayException(msg)
+}
+}
+n1 ..|> n0
+n2 ..|> n0
+n1 "0..*" --> "1" n5
+n2 "0..*" --> "1" n6
+n6 ..> n7 : throws
+n3 "0..*" --> "1" n0
+n4 "0..*" --> "1" n0 : original provider
+n3 ..> n4 : creates
+@enduml

@@ -1,0 +1,42 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam monochrome true
+skinparam classFontSize 13
+skinparam linetype ortho
+skinparam classBackgroundColor white
+skinparam classBorderColor black
+title Decorator: booking extras
+package "hotelhub.pricing" {
+interface "PriceCalculator" as n0 <<interface Component>> {
+  + calculate(room, dates): BigDecimal
+}
+class "BasePriceCalculator" as n1 <<Concrete component>> {
+  + calculate(room, dates): BigDecimal
+}
+abstract class "PriceDecorator" as n2 <<abstract Decorator>> {
+  # wrapped: PriceCalculator
+  # PriceDecorator(wrapped)
+}
+class "ExtraBedDecorator" as n3 <<Concrete decorator>> {
+  + ExtraBedDecorator(wrapped)
+  + calculate(room, dates): BigDecimal
+}
+class "AirportPickupDecorator" as n4 <<Concrete decorator>> {
+  + AirportPickupDecorator(wrapped)
+  + calculate(room, dates): BigDecimal
+}
+class "LateCheckoutDecorator" as n5 <<Concrete decorator>> {
+  + LateCheckoutDecorator(wrapped)
+  + calculate(room, dates): BigDecimal
+}
+}
+class "Booking.Builder" as n6 <<external>>
+n1 ..|> n0
+n2 ..|> n0
+n2 "0..*" --> "1" n0 : wraps
+n3 --|> n2
+n4 --|> n2
+n5 --|> n2
+n6 ..> n0 : builds chain
+@enduml

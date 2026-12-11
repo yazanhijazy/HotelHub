@@ -1,0 +1,8 @@
+out/
+sources.txt
+*.class
+report-*.txt
+legacy-hotel/report.txt
+.idea/
+.vscode/
+target/

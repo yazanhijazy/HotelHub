@@ -1,0 +1,71 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam monochrome true
+skinparam classFontSize 13
+skinparam linetype ortho
+skinparam classBackgroundColor white
+skinparam classBorderColor black
+title Command: receptionist actions and history
+package "hotelhub.command" {
+interface "Command" as n0 <<interface Command>> {
+  + execute()
+  + undo()
+  + name(): String
+}
+class "CommandHistory" as n1 <<Invoker>> {
+  - undoStack: Deque<Command>
+  - redoStack: Deque<Command>
+  - audit: AuditTrail
+  + execute(command)
+  + undo()
+  + redo()
+  + clearRedo()
+}
+class "CreateBookingCommand" as n2 <<Concrete command>> {
+  - service: BookingService
+  - guest: Guest
+  - room: int
+  - dates: DateRange
+  - bed, pickup, late: boolean
+  - requests: String
+  - booking: Booking
+  + execute()
+  + undo()
+  + booking(): Booking
+}
+class "CheckInCommand" as n3 <<Concrete command>> {
+  - service: BookingService
+  - id: int
+  - previous: BookingState
+  + execute()
+  + undo()
+}
+class "CheckOutCommand" as n4 <<Concrete command>> {
+  - service: BookingService
+  - id: int
+  - previous: BookingState
+  + execute()
+  + undo()
+}
+class "CancelBookingCommand" as n5 <<Concrete command>> {
+  - service: BookingService
+  - id: int
+  - previous: BookingState
+  + execute()
+  + undo()
+}
+}
+class "BookingService" as n6 <<external>>
+interface "AuditTrail" as n7 <<external>>
+n1 "1" o-- "0..*" n0 : undo and redo stacks
+n2 ..|> n0
+n3 ..|> n0
+n4 ..|> n0
+n5 ..|> n0
+n2 --> n6 : receiver
+n3 --> n6
+n4 --> n6
+n5 --> n6
+n1 --> n7
+@enduml

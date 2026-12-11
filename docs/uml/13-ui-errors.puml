@@ -1,0 +1,71 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam monochrome true
+skinparam classFontSize 13
+skinparam linetype ortho
+skinparam classBackgroundColor white
+skinparam classBorderColor black
+title Composition root, console UI and custom errors
+package "hotelhub" {
+class "Main" as n0 {
+  + createApp(date, provider): App
+  + main(args)
+}
+class "Main.App" as n1  {
+  - bookings: BookingService
+  - housekeeping: HousekeepingService
+  - reports: ReportService
+  - pricing: PricingService
+  - payments: PaymentService
+  - policies: Map<String, PricingPolicy>
+  - gateways: Map<String, PaymentGateway>
+  - history: CommandHistory
+  - clock: MutableClock
+  - email: EmailListener
+  - sms: SmsListener
+  - audit: AuditLog
+}
+class "ConsoleMenu" as n2 {
+  - app: Main.App
+  - input: Scanner
+  + run()
+  - create()
+  - receptionist()
+  - housekeeping()
+  - manager()
+}
+class "AcceptanceScenarios" as n3 {
+  - passed, failed: int (static)
+  + run()
+  - countMessages(messages, id): int
+  - revenue(app, month): String
+  - check(code, expected, actual)
+}
+}
+package "hotelhub.error" {
+class "HotelException" as n4 {
+  + HotelException(message)
+}
+class "RoomNotAvailableException" as n5 {
+  + RoomNotAvailableException(message)
+}
+class "InvalidStateTransitionException" as n6 {
+  + InvalidStateTransitionException(message)
+}
+class "PaymentException" as n7 {
+  + PaymentException(message)
+}
+}
+class "RuntimeException" as n8 <<external>>
+n0 ..> n1 : creates
+n0 ..> n2 : creates
+n0 ..> n3 : runs
+n2 "0..*" --> "1" n1
+n2 ..> n3
+n3 ..> n0 : createApp
+n4 --|> n8
+n5 --|> n4
+n6 --|> n4
+n7 --|> n4
+@enduml

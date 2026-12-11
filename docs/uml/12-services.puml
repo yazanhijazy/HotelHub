@@ -1,0 +1,77 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam monochrome true
+skinparam classFontSize 13
+skinparam linetype ortho
+skinparam classBackgroundColor white
+skinparam classBorderColor black
+title Services, injected dependencies and clock
+package "hotelhub.service" {
+class "BookingService" as n0 {
+  - bookings: BookingRepository
+  - rooms: RoomRepository
+  - pricing: PricingService
+  - payments: PaymentService
+  - refunds: Map<Membership, RefundPolicy>
+  - publisher: EventPublisher
+  - clock: Clock
+  - nextId: int
+  + today(): LocalDate
+  + create(...): Booking
+  + get(id): Booking
+  + room(number): Room
+  + all(), rooms(): List
+  + pay(id), checkIn(id), checkOut(id)
+  + cancel(id), noShow(id)
+  + undoCreate(b), redoCreate(b)
+  + undoCheckIn(id, previous)
+  + undoCheckOut(id, previous)
+  + undoCancel(id, previous)
+  - available(room, dates, ignoreId)
+}
+class "HousekeepingService" as n1 {
+  - tasks: HousekeepingRepository
+  - rooms: RoomRepository
+  - audit: AuditTrail
+  + tasks(): List
+  + clean(bookingId)
+}
+class "ReportService" as n2 {
+  - bookings: BookingRepository
+  - rooms: RoomRepository
+  + report(month): String
+  + export(month, path)
+}
+class "MutableClock" as n3 {
+  - instant: Instant
+  - zone: ZoneId
+  + setDate(date)
+  + instant(): Instant
+  + getZone(): ZoneId
+  + withZone(zone): Clock
+}
+}
+interface "BookingRepository" as n4 <<external>>
+interface "RoomRepository" as n5 <<external>>
+class "PricingService" as n6 <<external>>
+class "PaymentService" as n7 <<external>>
+interface "RefundPolicy" as n8 <<external>>
+class "EventPublisher" as n9 <<external>>
+abstract class "Clock" as n10 <<external>>
+interface "HousekeepingRepository" as n11 <<external>>
+interface "AuditTrail" as n12 <<external>>
+n0 --> n4
+n0 --> n5
+n0 --> n6
+n0 --> n7
+n0 --> n8
+n0 --> n9
+n0 --> n10
+n3 --|> n10
+n1 --> n11
+n1 --> n5
+n1 --> n12
+n2 --> n4
+n2 --> n5
+@enduml

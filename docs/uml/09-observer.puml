@@ -1,0 +1,75 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam monochrome true
+skinparam classFontSize 13
+skinparam linetype ortho
+skinparam classBackgroundColor white
+skinparam classBorderColor black
+title Observer: booking events and audit
+package "hotelhub.notification" {
+interface "BookingListener" as n0 <<interface Observer>> {
+  + onEvent(event)
+}
+class "EventPublisher" as n1 <<Subject>> {
+  - listeners: List<BookingListener>
+  + EventPublisher(listeners)
+  + subscribe(listener)
+  + publish(event)
+}
+class "BookingEvent" as n2  {
+  - booking: Booking
+  - action: BookingAction
+  - previous, current: BookingStatus
+  - date: LocalDate
+  + booking(), action(), previous(), current(), date()
+}
+enum "BookingAction" as action {
+  CREATE
+  UNDO_CREATE
+  PAY
+  CHECK_IN
+  CHECK_OUT
+  CANCEL
+  NO_SHOW
+  UNDO_CHECK_IN
+  UNDO_CHECK_OUT
+  UNDO_CANCEL
+}
+class "EmailListener" as n3 <<Concrete observer>> {
+  - messages: List<String>
+  + onEvent(event)
+  + messages(): List
+}
+class "SmsListener" as n4 <<Concrete observer>> {
+  - messages: List<String>
+  + onEvent(event)
+  + messages(): List
+}
+class "HousekeepingListener" as n5 <<Concrete observer>> {
+  - tasks: HousekeepingRepository
+  + onEvent(event)
+}
+class "AuditLog" as n6 <<Concrete observer>> {
+  - entries: List<String>
+  + onEvent(event)
+  + record(message)
+  + entries(): List
+}
+interface "AuditTrail" as n7 {
+  + record(message)
+}
+}
+class "Booking" as n8 <<external>>
+interface "HousekeepingRepository" as n9 <<external>>
+n1 "1" o-- "0..*" n0 : subscribers
+n1 ..> n2
+n2 "0..*" --> "1" n8
+n2 --> action
+n3 ..|> n0
+n4 ..|> n0
+n5 ..|> n0
+n6 ..|> n0
+n6 ..|> n7
+n5 "0..*" --> "1" n9
+@enduml

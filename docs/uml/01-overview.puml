@@ -1,0 +1,83 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam monochrome true
+skinparam classFontSize 13
+skinparam linetype ortho
+skinparam classBackgroundColor white
+skinparam classBorderColor black
+title System overview
+package "hotelhub (package representatives)" {
+class "Main" as n0 {
+  + createApp(date, provider): App
+  + main(args): void
+}
+class "ConsoleMenu" as n1 {
+  - app: App
+  - input: Scanner
+  + run(): void
+}
+class "BookingService" as n2 {
+  - clock: Clock
+  + create(...): Booking
+  + pay(id)
+  + cancel(id)
+}
+class "Booking" as n3 <<State context>> {
+  - state: BookingState
+  - total: Money
+  + status(): BookingStatus
+}
+abstract class "Room" as n4 {
+  - number: int
+  - status: RoomStatus
+  + charges(nights): BigDecimal
+}
+class "RoomLoader" as n5 <<Factory Method>> {
+  - creators: Map
+  + load(path): List
+}
+class "PricingService" as n6 <<Strategy context>> {
+  - policy: PricingPolicy
+  + total(...): Money
+}
+class "PaymentService" as n7 <<Adapter client>> {
+  - gateway: PaymentGateway
+  + pay(...): PaymentReceipt
+}
+class "EventPublisher" as n8 <<Observer subject>> {
+  - listeners: List
+  + publish(event)
+}
+class "CommandHistory" as n9 <<Command invoker>> {
+  - undoStack: Deque
+  - redoStack: Deque
+  + undo()
+  + redo()
+}
+interface "BookingRepository" as n10 {
+  + all(): List
+}
+class "HousekeepingService" as n11 {
+  + clean(bookingId)
+}
+class "ReportService" as n12 {
+  + report(month): String
+}
+}
+n0 ..> n5
+n0 ..> n1
+n1 ..> n9
+n1 ..> n2
+n1 ..> n11
+n1 ..> n12
+n2 --> n10
+n2 --> n6
+n2 --> n7
+n2 --> n8
+n10 "1" o-- "0..*" n3
+n3 "0..*" --> "1" n4
+n3 --> n8
+n5 ..> n4
+n12 --> n10
+@enduml

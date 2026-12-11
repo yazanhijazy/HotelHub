@@ -1,0 +1,283 @@
+[EMAIL] ahmad@mail.com: booking 1 CREATE -> PENDING
+[SMS] 0591234567: booking 1 CREATE -> PENDING
+[AUDIT] 2027-03-01 booking 1 CREATE null -> PENDING
+[AUDIT] EXECUTE CreateBookingCommand
+[EMAIL] ahmad@mail.com: booking 2 CREATE -> PENDING
+[AUDIT] 2027-03-01 booking 2 CREATE null -> PENDING
+[AUDIT] EXECUTE CreateBookingCommand
+[EMAIL] ahmad@mail.com: booking 3 CREATE -> PENDING
+[AUDIT] 2027-03-01 booking 3 CREATE null -> PENDING
+[AUDIT] EXECUTE CreateBookingCommand
+[PASS] P1 | expected: 174.00 | actual: 174.00
+[PASS] P2 | expected: 231.42 | actual: 231.42
+[PASS] P3 | expected: 1702.56 | actual: 1702.56
+[EMAIL] ahmad@mail.com: booking 4 CREATE -> PENDING
+[AUDIT] 2027-03-01 booking 4 CREATE null -> PENDING
+[AUDIT] EXECUTE CreateBookingCommand
+[PASS] P4 | expected: 266.22 | actual: 266.22
+[PASS] P5 | expected: 231.42 | actual: 231.42
+[PayFast] charged 17400 cents USD
+[EMAIL] ahmad@mail.com: booking 1 PAY -> CONFIRMED
+[SMS] 0591234567: booking 1 PAY -> CONFIRMED
+[AUDIT] 2027-03-01 booking 1 PAY PENDING -> CONFIRMED
+[PASS] Y1 | expected: CONFIRMED | actual: CONFIRMED
+[EMAIL] ahmad@mail.com: booking 5 CREATE -> PENDING
+[AUDIT] 2027-03-01 booking 5 CREATE null -> PENDING
+[AUDIT] EXECUTE CreateBookingCommand
+Expected error: GlobalPay payment declined: over limit
+[PASS] Y2 | expected: 3784.50 REJECTED PENDING | actual: 3784.50 REJECTED PENDING
+[PayFast] charged 378450 cents USD
+[EMAIL] ahmad@mail.com: booking 5 PAY -> CONFIRMED
+[AUDIT] 2027-03-01 booking 5 PAY PENDING -> CONFIRMED
+[PASS] Y3 | expected: CONFIRMED | actual: CONFIRMED
+[EMAIL] ahmad@mail.com: booking 1 CREATE -> PENDING
+[SMS] 0591234567: booking 1 CREATE -> PENDING
+[AUDIT] 2027-03-01 booking 1 CREATE null -> PENDING
+[AUDIT] EXECUTE CreateBookingCommand
+[PayFast] charged 17400 cents USD
+[EMAIL] ahmad@mail.com: booking 1 PAY -> CONFIRMED
+[SMS] 0591234567: booking 1 PAY -> CONFIRMED
+[AUDIT] 2027-03-01 booking 1 PAY PENDING -> CONFIRMED
+[PayFast] refunded 17400 cents
+[EMAIL] ahmad@mail.com: booking 1 CANCEL -> CANCELLED
+[SMS] 0591234567: booking 1 CANCEL -> CANCELLED
+[AUDIT] 2027-03-01 booking 1 CANCEL CONFIRMED -> CANCELLED
+[AUDIT] EXECUTE CancelBookingCommand
+[PASS] R1 | expected: 174.00 | actual: 174.00
+[EMAIL] ahmad@mail.com: booking 1 CREATE -> PENDING
+[SMS] 0591234567: booking 1 CREATE -> PENDING
+[AUDIT] 2027-03-06 booking 1 CREATE null -> PENDING
+[AUDIT] EXECUTE CreateBookingCommand
+[PayFast] charged 17400 cents USD
+[EMAIL] ahmad@mail.com: booking 1 PAY -> CONFIRMED
+[SMS] 0591234567: booking 1 PAY -> CONFIRMED
+[AUDIT] 2027-03-06 booking 1 PAY PENDING -> CONFIRMED
+[PayFast] refunded 8700 cents
+[EMAIL] ahmad@mail.com: booking 1 CANCEL -> CANCELLED
+[SMS] 0591234567: booking 1 CANCEL -> CANCELLED
+[AUDIT] 2027-03-06 booking 1 CANCEL CONFIRMED -> CANCELLED
+[AUDIT] EXECUTE CancelBookingCommand
+[PASS] R2 | expected: 87.00 | actual: 87.00
+[EMAIL] ahmad@mail.com: booking 1 CREATE -> PENDING
+[SMS] 0591234567: booking 1 CREATE -> PENDING
+[AUDIT] 2027-03-09 booking 1 CREATE null -> PENDING
+[AUDIT] EXECUTE CreateBookingCommand
+[PayFast] charged 17400 cents USD
+[EMAIL] ahmad@mail.com: booking 1 PAY -> CONFIRMED
+[SMS] 0591234567: booking 1 PAY -> CONFIRMED
+[AUDIT] 2027-03-09 booking 1 PAY PENDING -> CONFIRMED
+[EMAIL] ahmad@mail.com: booking 1 CANCEL -> CANCELLED
+[SMS] 0591234567: booking 1 CANCEL -> CANCELLED
+[AUDIT] 2027-03-09 booking 1 CANCEL CONFIRMED -> CANCELLED
+[AUDIT] EXECUTE CancelBookingCommand
+[PASS] R3 | expected: 0.00 | actual: 0.00
+[EMAIL] ahmad@mail.com: booking 1 CREATE -> PENDING
+[AUDIT] 2027-06-30 booking 1 CREATE null -> PENDING
+[AUDIT] EXECUTE CreateBookingCommand
+[PayFast] charged 170256 cents USD
+[EMAIL] ahmad@mail.com: booking 1 PAY -> CONFIRMED
+[AUDIT] 2027-06-30 booking 1 PAY PENDING -> CONFIRMED
+[PayFast] refunded 170256 cents
+[EMAIL] ahmad@mail.com: booking 1 CANCEL -> CANCELLED
+[AUDIT] 2027-06-30 booking 1 CANCEL CONFIRMED -> CANCELLED
+[AUDIT] EXECUTE CancelBookingCommand
+[PASS] R4 | expected: 1702.56 | actual: 1702.56
+[EMAIL] ahmad@mail.com: booking 1 CREATE -> PENDING
+[SMS] 0591234567: booking 1 CREATE -> PENDING
+[AUDIT] 2027-03-01 booking 1 CREATE null -> PENDING
+[AUDIT] EXECUTE CreateBookingCommand
+[EMAIL] ahmad@mail.com: booking 1 CANCEL -> CANCELLED
+[SMS] 0591234567: booking 1 CANCEL -> CANCELLED
+[AUDIT] 2027-03-01 booking 1 CANCEL PENDING -> CANCELLED
+[AUDIT] EXECUTE CancelBookingCommand
+[PASS] R5 | expected: CANCELLED 0.00 | actual: CANCELLED 0.00
+[EMAIL] ahmad@mail.com: booking 1 CREATE -> PENDING
+[SMS] 0591234567: booking 1 CREATE -> PENDING
+[AUDIT] 2027-03-10 booking 1 CREATE null -> PENDING
+[AUDIT] EXECUTE CreateBookingCommand
+Expected error: Room 201 not available for these dates
+[PASS] L1 | expected: REJECTED | actual: REJECTED
+[EMAIL] ahmad@mail.com: booking 2 CREATE -> PENDING
+[AUDIT] 2027-03-10 booking 2 CREATE null -> PENDING
+[AUDIT] EXECUTE CreateBookingCommand
+[PASS] L2 | expected: PENDING | actual: PENDING
+Expected error: Room 302 under maintenance
+[PASS] L3 | expected: REJECTED | actual: REJECTED
+Expected error: Cannot check in booking in state PENDING
+[PASS] L4 | expected: REJECTED | actual: REJECTED
+[PayFast] charged 31320 cents USD
+[EMAIL] ahmad@mail.com: booking 1 PAY -> CONFIRMED
+[SMS] 0591234567: booking 1 PAY -> CONFIRMED
+[AUDIT] 2027-03-10 booking 1 PAY PENDING -> CONFIRMED
+[EMAIL] ahmad@mail.com: booking 1 CHECK_IN -> CHECKED_IN
+[SMS] 0591234567: booking 1 CHECK_IN -> CHECKED_IN
+[AUDIT] 2027-03-10 booking 1 CHECK_IN CONFIRMED -> CHECKED_IN
+[AUDIT] EXECUTE CheckInCommand
+[EMAIL] ahmad@mail.com: booking 1 CHECK_OUT -> CHECKED_OUT
+[SMS] 0591234567: booking 1 CHECK_OUT -> CHECKED_OUT
+[HOUSEKEEPING] Clean room 201
+[AUDIT] 2027-03-13 booking 1 CHECK_OUT CHECKED_IN -> CHECKED_OUT
+[AUDIT] EXECUTE CheckOutCommand
+[PASS] L5 | expected: CHECKED_OUT DIRTY true true true | actual: CHECKED_OUT DIRTY true true true
+[EMAIL] ahmad@mail.com: booking 1 UNDO_CHECK_OUT -> CHECKED_IN
+[SMS] 0591234567: booking 1 UNDO_CHECK_OUT -> CHECKED_IN
+[AUDIT] 2027-03-13 booking 1 UNDO_CHECK_OUT CHECKED_OUT -> CHECKED_IN
+[AUDIT] UNDO CheckOutCommand
+[PASS] U1 | expected: CHECKED_IN OCCUPIED 0 | actual: CHECKED_IN OCCUPIED 0
+[EMAIL] ahmad@mail.com: booking 1 CHECK_OUT -> CHECKED_OUT
+[SMS] 0591234567: booking 1 CHECK_OUT -> CHECKED_OUT
+[HOUSEKEEPING] Clean room 201
+[AUDIT] 2027-03-13 booking 1 CHECK_OUT CHECKED_IN -> CHECKED_OUT
+[AUDIT] REDO CheckOutCommand
+[PASS] U2 | expected: CHECKED_OUT DIRTY 1 | actual: CHECKED_OUT DIRTY 1
+[AUDIT] CLEAN room 201 task 1
+[PASS] L6 | expected: AVAILABLE true | actual: AVAILABLE true
+[PayFast] charged 20880 cents USD
+[EMAIL] ahmad@mail.com: booking 2 PAY -> CONFIRMED
+[AUDIT] 2027-03-13 booking 2 PAY PENDING -> CONFIRMED
+[PASS] L7 | expected: 1 0 | actual: 1 0
+Expected error: Invalid email: ahmad.mail.com
+[PASS] L8 | expected: REJECTED | actual: REJECTED
+[EMAIL] ahmad@mail.com: booking 1 CREATE -> PENDING
+[SMS] 0591234567: booking 1 CREATE -> PENDING
+[AUDIT] 2027-03-01 booking 1 CREATE null -> PENDING
+[AUDIT] EXECUTE CreateBookingCommand
+[PayFast] charged 17400 cents USD
+[EMAIL] ahmad@mail.com: booking 1 PAY -> CONFIRMED
+[SMS] 0591234567: booking 1 PAY -> CONFIRMED
+[AUDIT] 2027-03-01 booking 1 PAY PENDING -> CONFIRMED
+[PayFast] refunded 17400 cents
+[EMAIL] ahmad@mail.com: booking 1 CANCEL -> CANCELLED
+[SMS] 0591234567: booking 1 CANCEL -> CANCELLED
+[AUDIT] 2027-03-01 booking 1 CANCEL CONFIRMED -> CANCELLED
+[AUDIT] EXECUTE CancelBookingCommand
+[AUDIT] UNDO REFUSED CancelBookingCommand: A refunded cancellation cannot be undone
+Expected error: A refunded cancellation cannot be undone
+[PASS] U3 | expected: REJECTED | actual: REJECTED
+[EMAIL] ahmad@mail.com: booking 1 CREATE -> PENDING
+[SMS] 0591234567: booking 1 CREATE -> PENDING
+[AUDIT] 2027-03-01 booking 1 CREATE null -> PENDING
+[AUDIT] EXECUTE CreateBookingCommand
+[PayFast] charged 17400 cents USD
+[EMAIL] ahmad@mail.com: booking 1 PAY -> CONFIRMED
+[SMS] 0591234567: booking 1 PAY -> CONFIRMED
+[AUDIT] 2027-03-01 booking 1 PAY PENDING -> CONFIRMED
+Expected error: No-show cannot be marked before check-in date
+[PASS] Extra: no-show before arrival | expected: REJECTED | actual: REJECTED
+[EMAIL] ahmad@mail.com: booking 1 CREATE -> PENDING
+[SMS] 0591234567: booking 1 CREATE -> PENDING
+[AUDIT] 2027-03-10 booking 1 CREATE null -> PENDING
+[AUDIT] EXECUTE CreateBookingCommand
+[PayFast] charged 17400 cents USD
+[EMAIL] ahmad@mail.com: booking 1 PAY -> CONFIRMED
+[SMS] 0591234567: booking 1 PAY -> CONFIRMED
+[AUDIT] 2027-03-10 booking 1 PAY PENDING -> CONFIRMED
+[EMAIL] ahmad@mail.com: booking 1 NO_SHOW -> NO_SHOW
+[SMS] 0591234567: booking 1 NO_SHOW -> NO_SHOW
+[AUDIT] 2027-03-10 booking 1 NO_SHOW CONFIRMED -> NO_SHOW
+[PASS] Extra: no-show | expected: NO_SHOW | actual: NO_SHOW
+[EMAIL] ahmad@mail.com: booking 1 CREATE -> PENDING
+[SMS] 0591234567: booking 1 CREATE -> PENDING
+[AUDIT] 2027-03-10 booking 1 CREATE null -> PENDING
+[AUDIT] EXECUTE CreateBookingCommand
+[PayFast] charged 17400 cents USD
+[EMAIL] ahmad@mail.com: booking 1 PAY -> CONFIRMED
+[SMS] 0591234567: booking 1 PAY -> CONFIRMED
+[AUDIT] 2027-03-10 booking 1 PAY PENDING -> CONFIRMED
+[EMAIL] ahmad@mail.com: booking 1 CHECK_IN -> CHECKED_IN
+[SMS] 0591234567: booking 1 CHECK_IN -> CHECKED_IN
+[AUDIT] 2027-03-10 booking 1 CHECK_IN CONFIRMED -> CHECKED_IN
+[AUDIT] EXECUTE CheckInCommand
+[EMAIL] ahmad@mail.com: booking 1 CHECK_OUT -> CHECKED_OUT
+[SMS] 0591234567: booking 1 CHECK_OUT -> CHECKED_OUT
+[HOUSEKEEPING] Clean room 101
+[AUDIT] 2027-03-13 booking 1 CHECK_OUT CHECKED_IN -> CHECKED_OUT
+[AUDIT] EXECUTE CheckOutCommand
+[EMAIL] ahmad@mail.com: booking 2 CREATE -> PENDING
+[AUDIT] 2027-03-13 booking 2 CREATE null -> PENDING
+[AUDIT] EXECUTE CreateBookingCommand
+[PayFast] charged 11600 cents USD
+[EMAIL] ahmad@mail.com: booking 2 PAY -> CONFIRMED
+[AUDIT] 2027-03-13 booking 2 PAY PENDING -> CONFIRMED
+Expected error: Room 101 is DIRTY
+[PASS] Extra: dirty room | expected: REJECTED | actual: REJECTED
+[AUDIT] CLEAN room 101 task 1
+[EMAIL] ahmad@mail.com: booking 2 CHECK_IN -> CHECKED_IN
+[AUDIT] 2027-03-13 booking 2 CHECK_IN CONFIRMED -> CHECKED_IN
+[PASS] Extra: cleaned check-in | expected: CHECKED_IN | actual: CHECKED_IN
+[EMAIL] ahmad@mail.com: booking 1 CREATE -> PENDING
+[SMS] 0591234567: booking 1 CREATE -> PENDING
+[AUDIT] 2027-03-01 booking 1 CREATE null -> PENDING
+[AUDIT] EXECUTE CreateBookingCommand
+[PayFast] charged 17400 cents USD
+[EMAIL] ahmad@mail.com: booking 1 PAY -> CONFIRMED
+[SMS] 0591234567: booking 1 PAY -> CONFIRMED
+[AUDIT] 2027-03-01 booking 1 PAY PENDING -> CONFIRMED
+[PayFast] refunded 17400 cents
+[EMAIL] ahmad@mail.com: booking 1 CANCEL -> CANCELLED
+[SMS] 0591234567: booking 1 CANCEL -> CANCELLED
+[AUDIT] 2027-03-01 booking 1 CANCEL CONFIRMED -> CANCELLED
+[AUDIT] EXECUTE CancelBookingCommand
+[PASS] Report: cancellation 1 | expected: 0.00 | actual: 0.00
+[EMAIL] ahmad@mail.com: booking 1 CREATE -> PENDING
+[SMS] 0591234567: booking 1 CREATE -> PENDING
+[AUDIT] 2027-03-06 booking 1 CREATE null -> PENDING
+[AUDIT] EXECUTE CreateBookingCommand
+[PayFast] charged 17400 cents USD
+[EMAIL] ahmad@mail.com: booking 1 PAY -> CONFIRMED
+[SMS] 0591234567: booking 1 PAY -> CONFIRMED
+[AUDIT] 2027-03-06 booking 1 PAY PENDING -> CONFIRMED
+[PayFast] refunded 8700 cents
+[EMAIL] ahmad@mail.com: booking 1 CANCEL -> CANCELLED
+[SMS] 0591234567: booking 1 CANCEL -> CANCELLED
+[AUDIT] 2027-03-06 booking 1 CANCEL CONFIRMED -> CANCELLED
+[AUDIT] EXECUTE CancelBookingCommand
+[PASS] Report: cancellation 2 | expected: 87.00 | actual: 87.00
+[EMAIL] ahmad@mail.com: booking 1 CREATE -> PENDING
+[SMS] 0591234567: booking 1 CREATE -> PENDING
+[AUDIT] 2027-03-09 booking 1 CREATE null -> PENDING
+[AUDIT] EXECUTE CreateBookingCommand
+[PayFast] charged 17400 cents USD
+[EMAIL] ahmad@mail.com: booking 1 PAY -> CONFIRMED
+[SMS] 0591234567: booking 1 PAY -> CONFIRMED
+[AUDIT] 2027-03-09 booking 1 PAY PENDING -> CONFIRMED
+[EMAIL] ahmad@mail.com: booking 1 CANCEL -> CANCELLED
+[SMS] 0591234567: booking 1 CANCEL -> CANCELLED
+[AUDIT] 2027-03-09 booking 1 CANCEL CONFIRMED -> CANCELLED
+[AUDIT] EXECUTE CancelBookingCommand
+[PASS] Report: cancellation 3 | expected: 174.00 | actual: 174.00
+[PASS] Report: no-show retained payment | expected: 174.00 | actual: 174.00
+[PASS] Report: unpaid cancellation | expected: 0.00 | actual: 0.00
+[EMAIL] ahmad@mail.com: booking 1 CREATE -> PENDING
+[SMS] 0591234567: booking 1 CREATE -> PENDING
+[AUDIT] 2027-02-20 booking 1 CREATE null -> PENDING
+[AUDIT] EXECUTE CreateBookingCommand
+[PayFast] charged 17400 cents USD
+[EMAIL] ahmad@mail.com: booking 1 PAY -> CONFIRMED
+[SMS] 0591234567: booking 1 PAY -> CONFIRMED
+[AUDIT] 2027-02-20 booking 1 PAY PENDING -> CONFIRMED
+[PASS] Report: confirmed booking | expected: 174.00 | actual: 174.00
+[PayFast] refunded 17400 cents
+[EMAIL] ahmad@mail.com: booking 1 CANCEL -> CANCELLED
+[SMS] 0591234567: booking 1 CANCEL -> CANCELLED
+[AUDIT] 2027-02-20 booking 1 CANCEL CONFIRMED -> CANCELLED
+[AUDIT] EXECUTE CancelBookingCommand
+[PASS] Report: cross-month refund (arrival month) | expected: 0.00 | actual: 0.00
+[PASS] Report: cross-month refund (refund month) | expected: 0.00 | actual: 0.00
+[EMAIL] ahmad@mail.com: booking 1 CREATE -> PENDING
+[AUDIT] 2027-03-30 booking 1 CREATE null -> PENDING
+[AUDIT] EXECUTE CreateBookingCommand
+[PASS] Report: March overlap | expected: true | actual: true
+[PASS] Report: April overlap | expected: true | actual: true
+MONTHLY REPORT 2027-03
+Booked room-nights: 2 / 248
+Occupancy: 0.81%
+Revenue: 0.00
+[PASS] Report: exported text | expected: MONTHLY REPORT 2027-03
+Booked room-nights: 2 / 248
+Occupancy: 0.81%
+Revenue: 0.00 | actual: MONTHLY REPORT 2027-03
+Booked room-nights: 2 / 248
+Occupancy: 0.81%
+Revenue: 0.00
+RESULT: 39 passed, 0 failed

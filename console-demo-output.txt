@@ -1,0 +1,98 @@
+
+HotelHub | Date: 2026-12-11
+1 Receptionist | 2 Housekeeping | 3 Manager | 4 Run acceptance scenarios | 0 Exit
+Role: 
+1 Pricing policy | 2 Payment provider | 3 Monthly report and export | 4 Audit log | 5 Set demo date | 0 Back
+Action: Demo date YYYY-MM-DD: 
+1 Pricing policy | 2 Payment provider | 3 Monthly report and export | 4 Audit log | 5 Set demo date | 0 Back
+Action: 
+HotelHub | Date: 2027-03-10
+1 Receptionist | 2 Housekeeping | 3 Manager | 4 Run acceptance scenarios | 0 Exit
+Role: 
+1 Create booking | 2 Pay | 3 Check in | 4 Check out | 5 Cancel | 6 No-show | 7 Undo | 8 Redo | 9 List bookings | 10 List rooms | 0 Back
+Action: Guest name: Email: Phone (blank optional): Membership REGULAR/SILVER/GOLD: 101 SINGLE AVAILABLE
+102 SINGLE AVAILABLE
+103 SINGLE AVAILABLE
+201 DOUBLE AVAILABLE
+202 DOUBLE AVAILABLE
+203 DOUBLE AVAILABLE
+301 SUITE AVAILABLE
+302 SUITE MAINTENANCE
+Room number: Check-in YYYY-MM-DD: Check-out YYYY-MM-DD: Extra bed (y/n): Airport pickup (y/n): Late checkout (y/n): Special requests: [EMAIL] ahmad@mail.com: booking 1 CREATE -> PENDING
+[SMS] 0591234567: booking 1 CREATE -> PENDING
+[AUDIT] 2027-03-10 booking 1 CREATE null -> PENDING
+[AUDIT] EXECUTE CreateBookingCommand
+#1 Ahmad room 101 2027-03-10 to 2027-03-13 PENDING total 174.00
+
+1 Create booking | 2 Pay | 3 Check in | 4 Check out | 5 Cancel | 6 No-show | 7 Undo | 8 Redo | 9 List bookings | 10 List rooms | 0 Back
+Action: Booking ID: [PayFast] charged 17400 cents USD
+[EMAIL] ahmad@mail.com: booking 1 PAY -> CONFIRMED
+[SMS] 0591234567: booking 1 PAY -> CONFIRMED
+[AUDIT] 2027-03-10 booking 1 PAY PENDING -> CONFIRMED
+
+1 Create booking | 2 Pay | 3 Check in | 4 Check out | 5 Cancel | 6 No-show | 7 Undo | 8 Redo | 9 List bookings | 10 List rooms | 0 Back
+Action: Booking ID: [EMAIL] ahmad@mail.com: booking 1 CHECK_IN -> CHECKED_IN
+[SMS] 0591234567: booking 1 CHECK_IN -> CHECKED_IN
+[AUDIT] 2027-03-10 booking 1 CHECK_IN CONFIRMED -> CHECKED_IN
+[AUDIT] EXECUTE CheckInCommand
+
+1 Create booking | 2 Pay | 3 Check in | 4 Check out | 5 Cancel | 6 No-show | 7 Undo | 8 Redo | 9 List bookings | 10 List rooms | 0 Back
+Action: 
+HotelHub | Date: 2027-03-10
+1 Receptionist | 2 Housekeeping | 3 Manager | 4 Run acceptance scenarios | 0 Exit
+Role: 
+1 Pricing policy | 2 Payment provider | 3 Monthly report and export | 4 Audit log | 5 Set demo date | 0 Back
+Action: Demo date YYYY-MM-DD: 
+1 Pricing policy | 2 Payment provider | 3 Monthly report and export | 4 Audit log | 5 Set demo date | 0 Back
+Action: 
+HotelHub | Date: 2027-03-13
+1 Receptionist | 2 Housekeeping | 3 Manager | 4 Run acceptance scenarios | 0 Exit
+Role: 
+1 Create booking | 2 Pay | 3 Check in | 4 Check out | 5 Cancel | 6 No-show | 7 Undo | 8 Redo | 9 List bookings | 10 List rooms | 0 Back
+Action: Booking ID: [EMAIL] ahmad@mail.com: booking 1 CHECK_OUT -> CHECKED_OUT
+[SMS] 0591234567: booking 1 CHECK_OUT -> CHECKED_OUT
+[HOUSEKEEPING] Clean room 101
+[AUDIT] 2027-03-13 booking 1 CHECK_OUT CHECKED_IN -> CHECKED_OUT
+[AUDIT] EXECUTE CheckOutCommand
+
+1 Create booking | 2 Pay | 3 Check in | 4 Check out | 5 Cancel | 6 No-show | 7 Undo | 8 Redo | 9 List bookings | 10 List rooms | 0 Back
+Action: [EMAIL] ahmad@mail.com: booking 1 UNDO_CHECK_OUT -> CHECKED_IN
+[SMS] 0591234567: booking 1 UNDO_CHECK_OUT -> CHECKED_IN
+[AUDIT] 2027-03-13 booking 1 UNDO_CHECK_OUT CHECKED_OUT -> CHECKED_IN
+[AUDIT] UNDO CheckOutCommand
+
+1 Create booking | 2 Pay | 3 Check in | 4 Check out | 5 Cancel | 6 No-show | 7 Undo | 8 Redo | 9 List bookings | 10 List rooms | 0 Back
+Action: [EMAIL] ahmad@mail.com: booking 1 CHECK_OUT -> CHECKED_OUT
+[SMS] 0591234567: booking 1 CHECK_OUT -> CHECKED_OUT
+[HOUSEKEEPING] Clean room 101
+[AUDIT] 2027-03-13 booking 1 CHECK_OUT CHECKED_IN -> CHECKED_OUT
+[AUDIT] REDO CheckOutCommand
+
+1 Create booking | 2 Pay | 3 Check in | 4 Check out | 5 Cancel | 6 No-show | 7 Undo | 8 Redo | 9 List bookings | 10 List rooms | 0 Back
+Action: 
+HotelHub | Date: 2027-03-13
+1 Receptionist | 2 Housekeeping | 3 Manager | 4 Run acceptance scenarios | 0 Exit
+Role: 
+1 List tasks | 2 Mark cleaned | 0 Back
+Action: Booking 1, room 101, completed: false
+
+1 List tasks | 2 Mark cleaned | 0 Back
+Action: Booking ID: [AUDIT] CLEAN room 101 task 1
+
+1 List tasks | 2 Mark cleaned | 0 Back
+Action: 
+HotelHub | Date: 2027-03-13
+1 Receptionist | 2 Housekeeping | 3 Manager | 4 Run acceptance scenarios | 0 Exit
+Role: 
+1 Pricing policy | 2 Payment provider | 3 Monthly report and export | 4 Audit log | 5 Set demo date | 0 Back
+Action: Month YYYY-MM: MONTHLY REPORT 2027-03
+Booked room-nights: 3 / 248
+Occupancy: 1.21%
+Revenue: 174.00
+Saved report-2027-03.txt
+
+1 Pricing policy | 2 Payment provider | 3 Monthly report and export | 4 Audit log | 5 Set demo date | 0 Back
+Action: 
+HotelHub | Date: 2027-03-13
+1 Receptionist | 2 Housekeeping | 3 Manager | 4 Run acceptance scenarios | 0 Exit
+Role: 

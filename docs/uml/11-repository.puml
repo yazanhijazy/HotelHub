@@ -1,0 +1,57 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam monochrome true
+skinparam classFontSize 13
+skinparam linetype ortho
+skinparam classBackgroundColor white
+skinparam classBorderColor black
+title Repository interfaces and in-memory persistence
+package "hotelhub.repository" {
+interface "BookingRepository" as n0 {
+  + save(booking)
+  + remove(id)
+  + find(id): Booking
+  + all(): List
+}
+class "InMemoryBookingRepository" as n1 <<->> {
+  - bookings: Map<Integer, Booking>
+  + save(booking)
+  + remove(id)
+  + find(id): Booking
+  + all(): List
+}
+interface "RoomRepository" as n2 {
+  + find(number): Room
+  + all(): List
+}
+class "InMemoryRoomRepository" as n3 {
+  - rooms: Map<Integer, Room>
+  + InMemoryRoomRepository(initial)
+  + find(number): Room
+  + all(): List
+}
+interface "HousekeepingRepository" as n4 {
+  + save(task)
+  + remove(bookingId)
+  + find(bookingId): HousekeepingTask
+  + all(): List
+}
+class "InMemoryHousekeepingRepository" as n5 {
+  - tasks: Map<Integer, HousekeepingTask>
+  + save(task)
+  + remove(bookingId)
+  + find(bookingId): HousekeepingTask
+  + all(): List
+}
+}
+class "Booking" as n6 <<external>>
+abstract class "Room" as n7 <<external>>
+class "HousekeepingTask" as n8 <<external>>
+n1 ..|> n0
+n3 ..|> n2
+n5 ..|> n4
+n1 "1" o-- "0..*" n6
+n3 "1" o-- "0..*" n7
+n5 "1" o-- "0..*" n8
+@enduml

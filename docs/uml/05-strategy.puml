@@ -1,0 +1,45 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam monochrome true
+skinparam classFontSize 13
+skinparam linetype ortho
+skinparam classBackgroundColor white
+skinparam classBorderColor black
+title Strategy: pricing and refund policies
+package "hotelhub.pricing" {
+interface "PricingPolicy" as n0 <<interface Strategy>> {
+  + adjust(subtotal, guest, dates): BigDecimal
+}
+class "StandardPricing" as n1 <<Concrete strategy>> {
+  + adjust(subtotal, guest, dates): BigDecimal
+}
+class "RamadanPricing" as n2 <<Concrete strategy>> {
+  + adjust(subtotal, guest, dates): BigDecimal
+}
+class "PricingService" as n3 <<Context>> {
+  - policy: PricingPolicy
+  + PricingService(policy)
+  + setPolicy(policy)
+  + total(room, guest, dates, calculator): Money
+}
+interface "RefundPolicy" as n4 <<interface Strategy>> {
+  + refund(booking, today): Money
+}
+class "StandardRefund" as n5 <<Concrete strategy>> {
+  + refund(booking, today): Money
+}
+class "GoldRefund" as n6 <<Concrete strategy>> {
+  + refund(booking, today): Money
+}
+}
+class "BookingService" as n7 <<external>>
+interface "PriceCalculator" as n8 <<external>>
+n1 ..|> n0
+n2 ..|> n0
+n3 "0..*" --> "1" n0
+n5 ..|> n4
+n6 ..|> n4
+n7 "1" o-- "1..*" n4 : membership map
+n3 ..> n8
+@enduml
